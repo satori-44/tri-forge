@@ -1,0 +1,12 @@
+/target
+*.tsp
+# Unreal Engine generated files
+**/Binaries/
+**/Intermediate/
+**/Saved/
+**/DerivedDataCache/
+**/*.sln
+**/*.VC.db
+
+# Generated plugin archive (source is under unreal/TriForge)
+/TriForge-Unreal-Plugin.zip
