@@ -20,6 +20,7 @@
         "name": "representation label",
         "assetBytes": "non-negative integer",
         "firstFrameMs": "non-negative number",
+        "fps": "non-negative number",
         "frameTimeP50Ms": "non-negative number",
         "frameTimeP95Ms": "non-negative number",
         "cpuTimeMs": "non-negative number",
@@ -42,6 +43,7 @@
   "metrics": [
     "assetBytes",
     "firstFrameMs",
+    "fps",
     "frameTimeP50Ms",
     "frameTimeP95Ms",
     "cpuTimeMs",
