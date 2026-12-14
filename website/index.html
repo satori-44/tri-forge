@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151713">
+  <meta name="description" content="TRI-FORGE is an experimental asset compiler with a Rust inspection CLI and an Unreal Engine plugin scaffold. Benchmark claims are published only when measured.">
+  <title>TRI-FORGE — A working inspector. A rendering hypothesis.</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="TRI-FORGE home">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3.5 30 28H4L17 3.5Z"/><path d="m17 3.5 1.1 24.5M4 28l13-10.2L30 28"/></svg>
+      <span>TRI<span class="brand-sep">/</span>FORGE</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#status">Status</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#unreal">Unreal</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <a class="nav-source" href="https://github.com/satori-44/tri-forge" target="_blank" rel="noreferrer">Source <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> RESEARCH BUILD <span class="eyebrow-divider">/</span> 0.1 FOUNDATION</p>
+        <h1 id="hero-title">A working<br>inspector.<br><em>A rendering<br>hypothesis.</em></h1>
+        <p class="hero-lede">TRI-FORGE explores whether surface-oriented triangle representations can make real-time 3D assets lighter to ship and cheaper to render. First, we build the pipeline and measure it against ordinary meshes.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#benchmarks">See benchmark status <span aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="https://github.com/satori-44/tri-forge" target="_blank" rel="noreferrer">Inspect the source <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-note"><span class="status-pill status-working">WORKING BASELINE</span> GLB / glTF structural inspection · Rust</p>
+      </div>
+      <div class="hero-art" aria-label="Technical line drawing of a triangle mesh, illustrative and not a benchmark result" role="img">
+        <div class="art-label art-label-top">SURFACE STUDY <span>01—A</span></div>
+        <svg class="mesh-drawing" viewBox="0 0 580 440" fill="none" aria-hidden="true">
+          <defs><linearGradient id="meshStroke" x1="52" y1="71" x2="530" y2="375" gradientUnits="userSpaceOnUse"><stop stop-color="#D6F34A"/><stop offset="1" stop-color="#8FB9A1"/></linearGradient><radialGradient id="meshGlow"><stop stop-color="#D6F34A" stop-opacity=".20"/><stop offset="1" stop-color="#D6F34A" stop-opacity="0"/></radialGradient></defs>
+          <ellipse cx="302" cy="232" rx="230" ry="175" fill="url(#meshGlow)"/>
+          <g stroke="url(#meshStroke)" stroke-width="1.15" opacity=".82">
+            <path d="M65 308 124 245 178 284 229 204 286 246 344 157 404 211 461 133 522 176"/><path d="m91 359 33-114 71 39 34-80 57 42 58-89 60 54 57-78 61 43"/><path d="m124 245 0 114m54-75 17 77m34-157 34 143m23-101 30 110m28-199 20 133m39-79 19 92m38-170 8 132m61-89 0 101"/><path d="M65 308 91 359m33-114 91-6 14-35m-48 80 72 2 57-40m0 0 58-89 30 132m-88-43 60 54 77-23m-58-31 57-78 61 43m-80 109 80-109m-139 55 60 54m-117-96 57 42m-111 15 54-57m-105 80 51-23"/><path d="m65 308 59 51 72-74 67 75 81-46 60 54 77-67 41 51" opacity=".5"/>
+          </g>
+          <g fill="#D6F34A"><circle cx="65" cy="308" r="3"/><circle cx="124" cy="245" r="3"/><circle cx="178" cy="284" r="3"/><circle cx="229" cy="204" r="3"/><circle cx="286" cy="246" r="3"/><circle cx="344" cy="157" r="3"/><circle cx="404" cy="211" r="3"/><circle cx="461" cy="133" r="3"/><circle cx="522" cy="176" r="3"/><circle cx="91" cy="359" r="2.5"/><circle cx="195" cy="282" r="2.5"/><circle cx="262" cy="357" r="2.5"/><circle cx="343" cy="311" r="2.5"/><circle cx="403" cy="365" r="2.5"/><circle cx="480" cy="298" r="2.5"/></g>
+          <g stroke="#F2F1E7" stroke-opacity=".4" stroke-width="1"><path d="M48 386h484"/><path d="M65 379v14m57-14v14m58-14v14m58-14v14m58-14v14m58-14v14m58-14v14m58-14v14m62-14v14"/><path d="M51 58h42M51 58v42M529 58h-42M529 58v42"/></g>
+        </svg>
+        <div class="art-label art-label-bottom"><span>CONNECTED TRIANGLES</span><span>SCHEMATIC / NOT OUTPUT</span></div>
+        <span class="art-coordinate">X 124.0 &nbsp; Y 08.6 &nbsp; Z 031</span>
+      </div>
+      <div class="hero-bottomline"><span>01 / PURPOSE</span><span>EXPERIMENTAL GEOMETRY COMPILATION</span><span>STATUS: EARLY FOUNDATION</span></div>
+    </section>
+
+    <section class="status-strip section-wrap" id="status" aria-labelledby="status-title">
+      <div class="section-kicker"><span>01</span><span>PROJECT STATUS</span></div>
+      <div class="status-intro">
+        <h2 id="status-title">A clear line between<br>what exists and what’s next.</h2>
+        <p>The repository contains a testable first slice and an Unreal plugin shell. The key compiler, package, and rendering work is still ahead.</p>
+      </div>
+      <div class="status-cards" id="status-cards" aria-live="polite">
+        <article class="status-card"><span class="status-pill status-working">IMPLEMENTED</span><h3>Asset inspection</h3><p>Rust CLI parses GLB/glTF structure and reports scene, node, mesh, primitive, accessor and material counts.</p></article>
+        <article class="status-card"><span class="status-pill status-scaffold">SCAFFOLD</span><h3>Unreal integration</h3><p>UE Runtime and Editor modules, a metadata asset shell, and an Editor status menu are present in source.</p></article>
+        <article class="status-card"><span class="status-pill status-planned">PLANNED</span><h3>Compiler & renderer</h3><p>Mesh reconstruction, `.tsp` packaging, optimization and runtime rendering are not implemented yet.</p></article>
+      </div>
+      <p class="status-footnote"><span aria-hidden="true">i</span> The inspector reads document/accessor metadata; it does not decode geometry buffers or optimize the mesh.</p>
+    </section>
+
+    <section class="architecture section-wrap" id="architecture" aria-labelledby="architecture-title">
+      <div class="section-kicker"><span>02</span><span>THE PIPELINE</span></div>
+      <div class="section-heading-row"><div><p class="eyebrow">FROM SOURCE ASSET TO GAME RUNTIME</p><h2 id="architecture-title">A compiler is more<br>than a file converter.</h2></div><p class="section-aside">The intended system moves expensive asset work offline. Each stage will have an explicit validation gate before the next is treated as production-ready.</p></div>
+      <div class="pipeline" aria-label="TRI-FORGE planned compilation pipeline">
+        <article class="pipeline-step"><span class="step-no">01</span><span class="step-tag status-working">WORKING SLICE</span><h3>Inspect</h3><p>GLB / glTF document structure</p><span class="step-foot">Rust CLI · metadata only</span></article>
+        <span class="pipeline-link" aria-hidden="true">→</span>
+        <article class="pipeline-step"><span class="step-no">02</span><span class="step-tag status-planned">PLANNED</span><h3>Normalize</h3><p>Geometry, transforms, materials</p><span class="step-foot">Accessor decoding is next</span></article>
+        <span class="pipeline-link" aria-hidden="true">→</span>
+        <article class="pipeline-step"><span class="step-no">03</span><span class="step-tag status-planned">PROPOSED</span><h3>Optimize</h3><p>Adaptive triangle representation</p><span class="step-foot">Research stage, unverified</span></article>
+        <span class="pipeline-link" aria-hidden="true">→</span>
+        <article class="pipeline-step pipeline-step-output"><span class="step-no">04</span><span class="step-tag status-planned">NOT BUILT</span><h3>Package</h3><p>Versioned `.tsp` chunks & LOD</p><span class="step-foot">Format specification pending</span></article>
+      </div>
+      <div class="architecture-note"><span class="note-mark">↳</span><p><strong>Baseline before novelty.</strong> Compare any future reconstruction against an optimized conventional mesh at matched visual quality, on the same device, scene, camera, and rendering conditions.</p></div>
+    </section>
+
+    <section class="benchmarks section-wrap" id="benchmarks" aria-labelledby="benchmarks-title">
+      <div class="section-kicker"><span>03</span><span>PERFORMANCE LAB</span></div>
+      <div class="section-heading-row benchmark-heading"><div><p class="eyebrow">BENCHMARK DASHBOARD <span class="eyebrow-divider">/</span> VERIFIED RECORDS ONLY</p><h2 id="benchmarks-title">No result is better<br>than a made-up result.</h2></div><div class="benchmark-stamp"><span class="stamp-dot"></span><span id="benchmark-state">NOT YET MEASURED</span></div></div>
+      <div class="benchmark-empty" id="benchmark-panel" aria-live="polite">
+        <div class="empty-visual" aria-hidden="true"><div class="empty-axis empty-axis-x"></div><div class="empty-axis empty-axis-y"></div><span class="empty-zero">0</span><span class="empty-mark empty-mark-a"></span><span class="empty-mark empty-mark-b"></span><span class="empty-mark empty-mark-c"></span><span class="empty-caption">WAITING FOR A REPRODUCIBLE RUN</span></div>
+        <div class="empty-copy"><span class="status-pill status-not-measured">NO VERIFIED RUNS PUBLISHED</span><h3>There are no TRI-FORGE performance results yet.</h3><p>The current code does not include the compiler or renderer needed for meaningful GPU benchmarks. This panel will show real results once a tested pipeline exists and its conditions are recorded.</p><a class="text-link" href="https://github.com/satori-44/tri-forge/blob/main/TESTING.md" target="_blank" rel="noreferrer">Read the measurement discipline <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div id="verified-results" class="verified-results" aria-live="polite" aria-label="Verified benchmark results"></div>
+      <div class="benchmark-protocol">
+        <div class="protocol-heading"><span class="eyebrow">FUTURE COMPARISON PROTOCOL</span><span class="protocol-state">SPECIFICATION IN PROGRESS</span></div>
+        <div class="protocol-columns">
+          <div><h3>Representations</h3><p>Original mesh · optimized mesh baseline · TRI-FORGE connected geometry · reconstructed splats, if implemented.</p></div>
+          <div><h3>Conditions</h3><p>Same asset, scene, camera, resolution, lighting, quality target, device, browser/runtime and measurement interval.</p></div>
+          <div><h3>Metrics</h3><p>Asset bytes · first-frame/load time · GPU frame-time p50/p95 · CPU time · memory · visual error.</p></div>
+        </div>
+      </div>
+      <p class="benchmark-disclaimer">No FPS, compression ratio, quality score, memory use, or speed-up is being claimed on this page.</p>
+    </section>
+
+    <section class="unreal-section section-wrap" id="unreal" aria-labelledby="unreal-title">
+      <div class="section-kicker"><span>04</span><span>UNREAL ENGINE</span></div>
+      <div class="unreal-layout">
+        <div class="unreal-copy"><p class="eyebrow">PLUGIN SCAFFOLD <span class="eyebrow-divider">/</span> UE 5.x TARGET</p><h2 id="unreal-title">An Editor foothold.<br>Not an importer yet.</h2><p>The plugin is organized into Runtime and Editor modules, with a Blueprint-visible metadata asset type. It is a starting integration shell—not a working content pipeline.</p><a class="button button-dark" href="https://github.com/satori-44/tri-forge/blob/main/unreal/README.md" target="_blank" rel="noreferrer">Plugin setup notes <span aria-hidden="true">↗</span></a></div>
+        <div class="module-list">
+          <article class="module-row"><span class="module-index">A</span><div><h3>TriForgeRuntime</h3><p>Module loads; `UTriForgeAsset` is a metadata shell for future package assets.</p></div><span class="status-pill status-scaffold">SCAFFOLD</span></article>
+          <article class="module-row"><span class="module-index">B</span><div><h3>TriForgeEditor</h3><p>Registers a status item in the Level Editor Window menu.</p></div><span class="status-pill status-scaffold">SCAFFOLD</span></article>
+          <article class="module-row"><span class="module-index">C</span><div><h3>Asset import / compile</h3><p>No factory, compiler bridge, `.tsp` reader, or renderer is implemented.</p></div><span class="status-pill status-planned">PLANNED</span></article>
+          <article class="module-row"><span class="module-index">D</span><div><h3>Engine verification</h3><p>The plugin has not been compiled against an installed Unreal Engine here.</p></div><span class="status-pill status-not-measured">UNVERIFIED</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap section-wrap" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-kicker"><span>05</span><span>BUILD SEQUENCE</span></div>
+      <div class="section-heading-row"><div><p class="eyebrow">VALIDATE EACH GATE</p><h2 id="roadmap-title">From inspect<br>to evidence.</h2></div><p class="section-aside">The first useful milestone is not neural reconstruction. It is a reliable end-to-end asset path with a conventional rendering baseline.</p></div>
+      <ol class="roadmap-list">
+        <li class="roadmap-item is-done"><span class="roadmap-id">M01</span><div><h3>Foundation</h3><p>Rust workspace, GLB/glTF structural inspector, tests, UE module scaffold.</p></div><span class="roadmap-state">IN PROGRESS</span></li>
+        <li class="roadmap-item"><span class="roadmap-id">M02</span><div><h3>Geometry ingestion</h3><p>Decode and validate accessors, buffers, transforms, primitive modes and material references.</p></div><span class="roadmap-state">NEXT</span></li>
+        <li class="roadmap-item"><span class="roadmap-id">M03</span><div><h3>Deterministic compiler path</h3><p>Preserve source geometry and establish round-trip tests before reconstruction.</p></div><span class="roadmap-state">PLANNED</span></li>
+        <li class="roadmap-item"><span class="roadmap-id">M04</span><div><h3>Unreal asset handoff</h3><p>Define the editor compiler interface and create one populated asset from a test mesh.</p></div><span class="roadmap-state">PLANNED</span></li>
+        <li class="roadmap-item"><span class="roadmap-id">M05</span><div><h3>Renderer & benchmarks</h3><p>Build a conventional baseline, then measure geometry and any splat experiments fairly.</p></div><span class="roadmap-state">PLANNED</span></li>
+      </ol>
+    </section>
+
+    <section class="research-band section-wrap" aria-labelledby="research-title">
+      <div class="research-index"><span class="eyebrow">OPEN RESEARCH QUESTION</span><span class="research-number">06</span></div>
+      <div><h2 id="research-title">Can we preserve the view<br>with fewer useful triangles?</h2><p>TRI-FORGE investigates adaptive surface reconstruction, screen-space quality, packaging and runtime cost. The hypothesis earns its place only if reproducible comparisons show an advantage over optimized meshes.</p></div>
+      <a class="text-link" href="https://github.com/satori-44/tri-forge/blob/main/RESEARCH.md" target="_blank" rel="noreferrer">Research notes <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer section-wrap">
+    <a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3.5 30 28H4L17 3.5Z"/><path d="m17 3.5 1.1 24.5M4 28l13-10.2L30 28"/></svg><span>TRI<span class="brand-sep">/</span>FORGE</span></a>
+    <p>Experimental geometry compilation.<br>Measured, not assumed.</p>
+    <div class="footer-links"><a href="https://github.com/satori-44/tri-forge" target="_blank" rel="noreferrer">Source repository ↗</a><a href="https://github.com/satori-44/tri-forge/blob/main/unreal/README.md" target="_blank" rel="noreferrer">Unreal plugin notes ↗</a></div>
+    <span class="footer-meta">FOUNDATION BUILD · 2026</span>
+  </footer>
+</body>
+</html>

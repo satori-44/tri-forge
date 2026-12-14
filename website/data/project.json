@@ -1,0 +1,23 @@
+{
+  "project": "TRI-FORGE",
+  "version": "0.1.0 foundation",
+  "updated": "2026-12-14",
+  "repository": "https://github.com/satori-44/tri-forge",
+  "items": [
+    {
+      "status": "implemented",
+      "title": "GLB / glTF structural inspector",
+      "description": "Rust CLI parses a glTF document and reports scene, node, mesh, primitive, accessor vertex/index, and material counts. It reads metadata; it does not decode mesh buffers."
+    },
+    {
+      "status": "scaffold",
+      "title": "Unreal Engine plugin modules",
+      "description": "Separate Runtime and Editor module scaffolds, a Blueprint-visible UTriForgeAsset metadata shell, and an Editor status menu entry. No mesh import or compilation pipeline yet."
+    },
+    {
+      "status": "planned",
+      "title": "Asset compiler and .tsp package",
+      "description": "Geometry decoding, deterministic conversion, optimizer, versioned .tsp format, and runtime rendering remain planned."
+    }
+  ]
+}

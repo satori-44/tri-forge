@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "status": "not_measured",
+  "message": "No verified TRI-FORGE performance benchmark runs have been recorded.",
+  "runs": [],
+  "runRecordSchema": {
+    "context": {
+      "commit": "full source commit SHA",
+      "measuredAt": "ISO 8601 timestamp",
+      "assetOrDataset": "asset and dataset identifier",
+      "deviceAndGpu": "device, GPU, driver details",
+      "browserOrRuntime": "browser or native runtime and version",
+      "resolution": "render target dimensions",
+      "cameraAndLighting": "camera path and lighting setup identifier",
+      "qualityTarget": "quality/error threshold used for comparison",
+      "warmupAndMeasurementInterval": "warmup and timed interval details"
+    },
+    "representations": [
+      {
+        "name": "representation label",
+        "assetBytes": "non-negative integer",
+        "firstFrameMs": "non-negative number",
+        "frameTimeP50Ms": "non-negative number",
+        "frameTimeP95Ms": "non-negative number",
+        "cpuTimeMs": "non-negative number",
+        "gpuMemoryBytes": "non-negative integer",
+        "visualError": "non-negative number with documented metric"
+      }
+    ]
+  },
+  "requiredContext": [
+    "commit",
+    "measuredAt",
+    "assetOrDataset",
+    "deviceAndGpu",
+    "browserOrRuntime",
+    "resolution",
+    "cameraAndLighting",
+    "qualityTarget",
+    "warmupAndMeasurementInterval"
+  ],
+  "metrics": [
+    "assetBytes",
+    "firstFrameMs",
+    "frameTimeP50Ms",
+    "frameTimeP95Ms",
+    "cpuTimeMs",
+    "gpuMemoryBytes",
+    "visualError"
+  ],
+  "comparisonRepresentations": [
+    "originalMesh",
+    "optimizedMeshBaseline",
+    "triforgeConnectedGeometry",
+    "triforgeReconstructedSplats"
+  ]
+}
