@@ -35,4 +35,4 @@ Three low-prior alternatives considered: laboratory instrument panel (0.06), arc
 
 ## Benchmark integrity
 
-No comparative renderer benchmarks exist. The dashboard must not render placeholder values as results. Future runs must include timestamp, commit, platform, device/GPU, browser/runtime, resolution, asset/dataset, camera/lighting/quality settings and comparable per-representation metrics (asset bytes, first-frame/load time, GPU frame-time p50/p95, CPU time, GPU memory, and image-quality/error score).
+The repository has no benchmark targets or recorded performance runs. Existing functional/unit tests are not speed measurements. The dashboard must state this plainly and must not render placeholder values as results. Candidate comparisons are future protocol only; once a suitable pipeline exists, they should record timestamp, commit, source asset/dataset, device/GPU/driver, browser/runtime, resolution, camera/lighting/quality settings, warm-up and measurement interval, then report comparable per-representation metrics (asset bytes, first-frame/load time, FPS, GPU frame-time p50/p95, CPU time, GPU memory, and documented image-quality/error score).

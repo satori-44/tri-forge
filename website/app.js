@@ -18,6 +18,7 @@ const runContextFields = [
 const metricFields = [
   "assetBytes",
   "firstFrameMs",
+  "fps",
   "frameTimeP50Ms",
   "frameTimeP95Ms",
   "cpuTimeMs",
@@ -88,7 +89,7 @@ function createRunTable(run) {
   const caption = document.createElement("caption");
   caption.textContent = "Measurements for this run; compare only under the recorded matching conditions.";
   table.append(caption);
-  const headers = ["Representation", "Asset", "First frame", "GPU frame p50 / p95", "CPU", "GPU memory", "Visual error"];
+  const headers = ["Representation", "Asset", "First frame", "FPS", "GPU frame p50 / p95", "CPU", "GPU memory", "Visual error"];
   const thead = document.createElement("thead");
   const headingRow = document.createElement("tr");
   headers.forEach((label) => headingRow.append(makeText("th", "", label)));
@@ -100,6 +101,7 @@ function createRunTable(run) {
       representation.name,
       formatBytes(representation.assetBytes),
       `${formatNumber(representation.firstFrameMs)} ms`,
+      formatNumber(representation.fps),
       `${formatNumber(representation.frameTimeP50Ms)} / ${formatNumber(representation.frameTimeP95Ms)} ms`,
       `${formatNumber(representation.cpuTimeMs)} ms`,
       formatBytes(representation.gpuMemoryBytes),
