@@ -11,10 +11,10 @@ Three low-prior alternatives considered: laboratory instrument panel (0.06), arc
 - **Design movement:** Contemporary industrial instrumentation with editorial technical documentation.
 - **Core principles:** Evidence over claims; hierarchy through typography and whitespace; make status legible at a glance; keep visual decoration derived from triangle geometry.
 - **Color philosophy:** Near-black graphite for a workbench feel, warm off-white for readable surfaces, electric chartreuse for the TRI-FORGE identity, and muted amber for research/attention states. Green is never used to imply a benchmark passed.
-- **Layout paradigm:** A left-aligned, asymmetric technical dossier with a narrow vertical section index, staggered content bands, and full-width benchmark/status panels rather than a centered card grid.
+- **Layout paradigm:** A left-aligned, asymmetric technical dossier with a narrow vertical section index, staggered content bands, tactile process panels, and full-width benchmark/status areas rather than a centered card grid.
 - **Signature elements:** A three-edge triangle glyph; fine measurement ticks and hairline rules; compact status stamps (`IMPLEMENTED`, `SCAFFOLD`, `PLANNED`, `NOT MEASURED`).
 - **Interaction philosophy:** Native anchor navigation and small progressive-enhancement controls only; every important detail remains available without JavaScript.
-- **Animation:** Restrained short reveal/hover transitions only; honor `prefers-reduced-motion`; no animated graphs implying live performance.
+- **Animation:** Restrained hover lifts and underline transitions only; honor `prefers-reduced-motion`; no animated graphs implying live performance.
 - **Typography:** System sans-serif for editorial copy with monospace labels and metrics; no external font dependency.
 - **Brand essence:** A measurement-first asset-compilation research project for real-time graphics developers. Personality: exacting, experimental, direct.
 - **Brand voice:** Specific, cautious, technically literate. Examples: “A working inspector. A rendering hypothesis.” and “No result is better than a made-up result.”
@@ -29,8 +29,9 @@ Three low-prior alternatives considered: laboratory instrument panel (0.06), arc
 - `data/project.json` is the factual feature/roadmap source.
 - `data/benchmarks.json` is the future benchmark-report contract; currently `status: not_measured`, `runs: []`.
 - `manus-routes.json` lists `/` for Preview diagnostics.
-- `/site` in the TRI-FORGE Git repository will mirror the finished static output for GitHub Pages. All production assets and links must be relative to support `/tri-forge/` project URLs.
-- `.github/workflows/pages.yml` will build/deploy the static `site/` folder only after publication visibility is explicitly agreed.
+- `/website` in the TRI-FORGE Git repository mirrors the finished static output for GitHub Pages. All production assets and links must be relative to support `/tri-forge/` project URLs.
+- `.github/workflows/pages.yml` deploys the static `website/` folder through GitHub Actions; repository visibility is now public with the owner's explicit approval.
+- The visual system uses a graphite, warm-paper and electric-chartreuse palette, fine dot-grid texture, crisp technical labels, restrained transitions, and clearly bounded panels. Responsive layouts and reduced-motion preferences remain first-class.
 
 ## Benchmark integrity
 
